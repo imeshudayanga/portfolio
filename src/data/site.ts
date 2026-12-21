@@ -52,7 +52,7 @@ export const site = {
 
   // icon: any emoji
   services: [
-    { icon: '🤖', title: 'Bot Development', text: 'Telegram, Discord and WhatsApp bots that automate tasks and engage communities.' },
+    { icon: '🤖', title: 'Bot Development', text: 'Telegram, Whatsapp and Discord bots that automate tasks and engage communities.' },
     { icon: '🌐', title: 'Web Development', text: 'Fast, responsive websites and web apps built with modern tools.' },
     { icon: '⚙️', title: 'Automation', text: 'Scripts and tools that save you hours of repetitive work.' },
     { icon: '🎨', title: 'UI Design', text: 'Clean, modern interfaces that are easy and pleasant to use.' },
@@ -76,9 +76,9 @@ export const site = {
 
   // Newest first. Works for school, university, courses and certificates.
   education: [
-    { period: '2024 - Present', title: 'BSc in Information Technology', place: 'Your University', text: 'Studying software development, databases and networking.' },
-    { period: '2023', title: 'Bot Development Course', place: 'Online', text: 'Hands-on course covering the Telegram and Discord APIs.' },
-    { period: '2022', title: 'G.C.E. Advanced Level', place: 'Your School', text: 'Completed with a focus on technology subjects.' },
+    { period: '2026 - Present', title: 'BSc in Information Technology', place: 'University of Galenbindunuwewa', text: 'Studying software development, databases and networking.' },
+    { period: '2025', title: 'Bot Development Course', place: 'Online', text: 'Hands-on course covering the Telegram and Discord APIs.' },
+    { period: '2024', title: 'G.C.E. Advanced Level - Physical Science', place: 'Sri Lanka', text: 'Completed with a focus on science subjects.' },
   ],
 
   // level is 0 to 100.
@@ -86,9 +86,9 @@ export const site = {
     {
       group: 'Languages',
       items: [
-        { name: 'JavaScript', level: 80 },
-        { name: 'Python', level: 75 },
-        { name: 'HTML & CSS', level: 85 },
+        { name: 'JavaScript', level: 70 },
+        { name: 'Python', level: 85 },
+        { name: 'HTML & CSS', level: 80 },
       ],
     },
     {
