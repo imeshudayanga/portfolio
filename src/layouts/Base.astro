@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+const { title = `${site.name} | ${site.roles[0]}`, description = site.tagline } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <!-- Apply saved theme/colour before first paint (no flash). Without a saved choice, follow the device preference. -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme'); const a = localStorage.getItem('accent');
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        document.documentElement.dataset.theme = t || (dark.matches ? 'dark' : 'light');
+        dark.addEventListener('change', (e) => { if (!localStorage.getItem('theme')) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; });
+        if (a) { const [hex, rgb] = a.split('|'); document.documentElement.style.setProperty('--accent', hex); document.documentElement.style.setProperty('--accent-rgb', rgb); }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Scroll reveal animation
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

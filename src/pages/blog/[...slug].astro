@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`${post.data.title} | ${site.name}`} description={post.data.description}>
+  <Header />
+  <main class="container page">
+    <a class="back" href="/blog/">← All posts</a>
+    <article>
+      <time datetime={post.data.date.toISOString()}>{date}</time>
+      <h1>{post.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </article>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .page { padding: 130px 0 90px; max-width: 760px; min-height: 80vh; }
+  .back { color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
+  time { display: block; margin-top: 2rem; font-family: var(--mono); font-size: .85rem; color: var(--accent-ink); font-weight: 700; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: .5rem 0 2rem; }
+  .prose :global(h2) { margin: 2.2rem 0 .8rem; font-size: 1.5rem; }
+  .prose :global(p), .prose :global(li) { color: var(--muted); font-size: 1.05rem; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(a) { color: var(--accent-ink); text-decoration: underline; }
+  .prose :global(pre) { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; overflow-x: auto; font-size: .9rem; }
+  .prose :global(code) { font-family: var(--mono); }
+  .prose :global(:not(pre) > code) { background: rgb(var(--accent-rgb) / .12); padding: .1rem .4rem; border-radius: 6px; }
+  .prose :global(img) { border-radius: 12px; }
+  .prose :global(blockquote) { margin: 1.2rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); }
+</style>

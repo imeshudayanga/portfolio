@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+const c = site.contact;
+---
+<Section id="contact" eyebrow="Get in touch" title={c.title}>
+  <div class="wrap">
+    <div class="info reveal">
+      <p>{c.text}</p>
+      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="socials">
+        {site.socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}><Icon name={s.icon} /></a>)}
+      </div>
+    </div>
+    <form class="form reveal" id="contact-form" data-endpoint={c.formEndpoint} data-email={site.email}>
+      <label>Name<input name="name" required autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" />
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</Section>
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .info p { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.2rem; }
+  .mail { display: inline-block; font-weight: 700; font-size: 1.1rem; color: var(--accent-ink); margin-bottom: 1.5rem; }
+  .mail:hover { text-decoration: underline; }
+  .socials { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .socials a { width: 48px; height: 48px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; transition: transform .2s, color .2s, border-color .2s; }
+  .socials a:hover { transform: translateY(-4px); color: var(--accent-ink); border-color: var(--accent); }
+  .form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1.1rem; }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: .9rem; }
+  input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: .8rem 1rem; transition: border-color .2s; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .trap { position: absolute; left: -9999px; }
+  .form .btn { justify-self: start; }
+  .status { margin: 0; min-height: 1.4em; font-size: .9rem; color: var(--muted); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return; // spam bot
+    const { endpoint, email } = form.dataset;
+    if (!endpoint) {
+      // No form service configured: open the visitor's email app with the message filled in
+      const body = `${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent('Message from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset(); status.textContent = 'Thank you! Your message has been sent.';
+    } catch { status.textContent = 'Sorry, something went wrong. Please email me directly.'; }
+  });
+</script>

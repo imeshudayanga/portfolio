@@ -1,0 +1,12 @@
+---
+import { siWhatsapp, siTelegram, siInstagram, siFacebook, siGithub, siX, siYoutube, siTiktok, siDiscord } from 'simple-icons';
+const icons: Record<string, string> = {
+  whatsapp: siWhatsapp.path, telegram: siTelegram.path, instagram: siInstagram.path,
+  facebook: siFacebook.path, github: siGithub.path, x: siX.path, youtube: siYoutube.path,
+  tiktok: siTiktok.path, discord: siDiscord.path,
+  // simple-icons no longer ships the LinkedIn logo, so a simple path is used
+  linkedin: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM10 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.06v5.9h-4v-5.23c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.32h-4z',
+};
+const { name, size = 22 } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true"><path d={icons[name] ?? ''} /></svg>

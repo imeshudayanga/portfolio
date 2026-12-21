@@ -1,0 +1,19 @@
+---
+const { id, eyebrow, title, alt = false } = Astro.props;
+---
+<section id={id} class:list={['section', { alt }]}>
+  <div class="container">
+    <header class="head reveal">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+    </header>
+    <slot />
+  </div>
+</section>
+<style>
+  .section { padding: 110px 0; }
+  .alt { background: var(--bg-soft); border-block: 1px solid var(--border); }
+  .head { margin-bottom: 3rem; }
+  .eyebrow { font-family: var(--mono); color: var(--accent-ink); letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; font-weight: 700; margin: 0 0 .6rem; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0; letter-spacing: -.01em; }
+</style>

@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+---
+<Section id="projects" eyebrow="My work" title="Projects" alt>
+  <div class="grid">
+    {site.projects.map((p) => (
+      <article class="card reveal">
+        <div class="thumb">
+          {p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : <span>{p.title.charAt(0)}</span>}
+        </div>
+        <div class="body">
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          <div class="links">
+            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+            {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer">Source code ↗</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 24px 50px -28px rgb(var(--accent-rgb) / .7); }
+  .thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, rgb(var(--accent-rgb) / .22), var(--bg-soft)); display: grid; place-items: center; overflow: hidden; }
+  .thumb span { font-size: 4rem; font-weight: 800; color: var(--accent-ink); opacity: .8; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover .thumb img { transform: scale(1.05); }
+  .body { padding: 1.5rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+  .tags li { font-family: var(--mono); font-size: .75rem; padding: .25rem .7rem; border-radius: 99px; background: rgb(var(--accent-rgb) / .12); color: var(--accent-ink); }
+  .links { margin-top: auto; padding-top: .4rem; display: flex; gap: 1.2rem; font-weight: 600; font-size: .9rem; }
+  .links a { color: var(--accent-ink); }
+  .links a:hover { text-decoration: underline; }
+</style>

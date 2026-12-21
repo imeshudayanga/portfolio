@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+---
+<Section id="education" eyebrow="My journey" title="Education">
+  <ol class="timeline">
+    {site.education.map((e) => (
+      <li class="item reveal">
+        <span class="period">{e.period}</span>
+        <h3>{e.title}</h3>
+        <p class="place">{e.place}</p>
+        {e.text && <p class="text">{e.text}</p>}
+      </li>
+    ))}
+  </ol>
+  {site.cv && <p class="cv reveal"><a class="btn btn-primary" href={site.cv} download>Download full CV</a></p>}
+</Section>
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.8rem; border-left: 2px solid var(--border); max-width: 760px; }
+  .item { position: relative; padding: 0 0 2.4rem 1rem; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before { content: ''; position: absolute; left: calc(-1.8rem - 7px); top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--accent); }
+  .period { font-family: var(--mono); font-size: .8rem; color: var(--accent-ink); letter-spacing: .1em; font-weight: 700; }
+  h3 { margin: .3rem 0 .2rem; font-size: 1.2rem; }
+  .place { margin: 0; font-weight: 600; font-size: .95rem; }
+  .text { margin: .4rem 0 0; color: var(--muted); font-size: .95rem; }
+  .cv { margin-top: 2.5rem; }
+</style>

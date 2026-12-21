@@ -1,0 +1,62 @@
+/* ===== Theme variables =====
+   The accent colour picker changes --accent / --accent-rgb at runtime. */
+:root {
+  --accent: #19e3a1;
+  --accent-rgb: 25 227 161;
+  --accent-ink: var(--accent); /* accent used for text; darkened in light mode for contrast */
+  --bg: #050b0a;
+  --bg-soft: #0b1513;
+  --card: #0f1b18;
+  --text: #f2f7f5;
+  --muted: #93a8a2;
+  --border: rgb(255 255 255 / 0.1);
+  --radius: 16px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f6f9f8;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --text: #0c1614;
+  --muted: #52645f;
+  --border: rgb(0 0 0 / 0.1);
+  --accent-ink: color-mix(in srgb, var(--accent) 62%, #000);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
+  line-height: 1.6; overflow-x: hidden; transition: background .3s, color .3s;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+.accent { color: var(--accent-ink); }
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-ink), color-mix(in srgb, var(--accent-ink) 55%, var(--text)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.7rem; border-radius: 999px;
+  font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid var(--border); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+  background: transparent; color: var(--text); font-family: inherit;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: #04110d; border-color: transparent; box-shadow: 0 10px 30px -8px rgb(var(--accent-rgb) / .7); }
+.btn-primary:hover { box-shadow: 0 14px 36px -6px rgb(var(--accent-rgb) / .9); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

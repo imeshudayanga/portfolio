@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+---
+<Section id="services" eyebrow="What I do" title="Services" alt>
+  <div class="grid">
+    {site.services.map((s) => (
+      <article class="card reveal">
+        <span class="icon">{s.icon}</span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </article>
+    ))}
+  </div>
+</Section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 40px -24px rgb(var(--accent-rgb) / .6); }
+  .icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: rgb(var(--accent-rgb) / .12); font-size: 1.6rem; margin-bottom: 1rem; }
+  h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  p { margin: 0; color: var(--muted); font-size: .95rem; }
+</style>

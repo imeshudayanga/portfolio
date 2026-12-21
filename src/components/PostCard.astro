@@ -1,0 +1,21 @@
+---
+const { post } = Astro.props;
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<a class="card reveal" href={`/blog/${post.id}/`}>
+  <time datetime={post.data.date.toISOString()}>{date}</time>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <ul>{post.data.tags.map((t: string) => <li>{t}</li>)}</ul>
+  <span class="more">Read more →</span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: .6rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 40px -24px rgb(var(--accent-rgb) / .6); }
+  time { font-family: var(--mono); font-size: .8rem; color: var(--accent-ink); font-weight: 700; letter-spacing: .08em; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  p { margin: 0; color: var(--muted); font-size: .95rem; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+  li { font-family: var(--mono); font-size: .75rem; padding: .2rem .65rem; border-radius: 99px; background: rgb(var(--accent-rgb) / .12); color: var(--accent-ink); }
+  .more { margin-top: auto; padding-top: .4rem; color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
+</style>

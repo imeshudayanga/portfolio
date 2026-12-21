@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const initials = site.name.split(' ').map((w) => w[0]).join('');
+---
+<section id="home" class="hero">
+  <div class="glow"></div>
+  <div class="container grid">
+    <div class="text">
+      <p class="hello reveal">HELLO, I'M</p>
+      <h1 class="reveal">{site.firstName}<br /><span class="gradient-text">{site.lastName}</span></h1>
+      <p class="role reveal"><strong id="typed" data-roles={JSON.stringify(site.roles)}>{site.roles[0]}</strong><span class="caret"></span></p>
+      <p class="tagline reveal">{site.tagline}</p>
+      <div class="cta reveal">
+        <a class="btn btn-primary" href="#contact">Hire me</a>
+        <a class="btn" href="#projects">My works</a>
+        {site.cv && <a class="btn" href={site.cv} download>Download CV</a>}
+      </div>
+      <div class="socials reveal">
+        {site.socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}><Icon name={s.icon} /></a>)}
+      </div>
+    </div>
+    <div class="photo reveal">
+      <div class="frame">
+        {site.photo ? <img src={site.photo} alt={site.name} /> : <div class="placeholder">{initials}</div>}
+      </div>
+    </div>
+  </div>
+  <a href="#home" class="scroll" aria-hidden="true">SCROLL<span>⌄</span></a>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 110px 0 70px; overflow: hidden; }
+  .glow { position: absolute; width: 900px; height: 900px; right: -200px; top: 50%; translate: 0 -50%; border-radius: 50%;
+    background: radial-gradient(circle, rgb(var(--accent-rgb) / .22), transparent 65%); animation: float 9s ease-in-out infinite; pointer-events: none; }
+  @keyframes float { 50% { translate: -30px calc(-50% - 20px); } }
+  .grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .hello { font-family: var(--mono); letter-spacing: .4em; color: var(--accent-ink); font-weight: 700; font-size: .9rem; margin: 0 0 1rem; }
+  h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 1; margin: 0 0 1.4rem; font-weight: 800; letter-spacing: -.02em; }
+  .role { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin: 0 0 1.2rem; font-weight: 500; }
+  .role strong { font-weight: 700; }
+  .caret { display: inline-block; width: 3px; height: 1.2em; background: var(--accent); margin-left: 4px; vertical-align: -.2em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tagline { color: var(--muted); max-width: 520px; margin: 0 0 2rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .socials { display: flex; gap: .8rem; }
+  .socials a { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; transition: transform .2s, color .2s, border-color .2s; }
+  .socials a:hover { transform: translateY(-4px); color: var(--accent); border-color: var(--accent); }
+  .photo { display: grid; place-items: center; }
+  .frame { width: min(420px, 80vw); aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; border: 1px solid var(--border);
+    background: linear-gradient(160deg, var(--card), var(--bg-soft)); box-shadow: 0 30px 80px -30px rgb(var(--accent-rgb) / .5); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; }
+  .placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-size: 6rem; font-weight: 800; color: var(--accent); opacity: .85; }
+  .scroll { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; font-family: var(--mono); font-size: .7rem; letter-spacing: .3em; color: var(--muted); display: flex; flex-direction: column; align-items: center; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; text-align: center; }
+    .tagline { margin-inline: auto; } .cta, .socials { justify-content: center; }
+    .photo { order: -1; } .frame { width: 220px; }
+  }
+</style>
+
+<script>
+  // Typing effect: types each role, deletes it, then moves to the next
+  const el = document.getElementById('typed')!;
+  const roles: string[] = JSON.parse(el.dataset.roles!);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || roles.length < 2) {
+    el.textContent = roles[0];
+  } else {
+    let r = 0, c = 0, del = false;
+    const tick = () => {
+      const word = roles[r];
+      c += del ? -1 : 1;
+      el.textContent = word.slice(0, c);
+      let wait = del ? 45 : 95;
+      if (!del && c === word.length) { del = true; wait = 1600; }
+      else if (del && c === 0) { del = false; r = (r + 1) % roles.length; wait = 350; }
+      setTimeout(tick, wait);
+    };
+    el.textContent = ''; setTimeout(tick, 500);
+  }
+</script>

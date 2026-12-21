@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+const a = site.about;
+---
+<Section id="about" eyebrow="Who I am" title={a.title}>
+  <div class="wrap">
+    <div class="text reveal">
+      {a.paragraphs.map((p) => <p>{p}</p>)}
+      {site.cv && <a class="btn btn-primary" href={site.cv} download>Download CV</a>}
+    </div>
+    <div class="stats">
+      {a.stats.map((s) => (
+        <div class="stat reveal"><strong class="gradient-text">{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
+  </div>
+</Section>
+<style>
+  .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .text p { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.2rem; }
+  .text .btn { margin-top: .6rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+  .stat strong { display: block; font-size: 2.6rem; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>

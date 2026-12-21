@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+import Section from './Section.astro';
+---
+<Section id="skills" eyebrow="What I know" title="Skills">
+  <div class="groups">
+    {site.skills.map((g) => (
+      <div class="group reveal">
+        <h3>{g.group}</h3>
+        {g.items.map((i) => (
+          <div class="skill">
+            <div class="row"><span>{i.name}</span><span class="pct">{i.level}%</span></div>
+            <div class="bar" role="progressbar" aria-valuenow={i.level} aria-valuemin="0" aria-valuemax="100" aria-label={i.name}>
+              <i style={`--w:${i.level}%`}></i>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</Section>
+<style>
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+  .group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; }
+  h3 { margin: 0 0 1.4rem; font-size: 1.15rem; }
+  .skill { margin-bottom: 1.2rem; }
+  .skill:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; margin-bottom: .45rem; }
+  .pct { color: var(--muted); font-family: var(--mono); font-size: .85rem; }
+  .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #fff)); transition: width 1.2s cubic-bezier(.2,.8,.2,1) .2s; }
+  :global(.visible) .bar i { width: var(--w); }
+  @media (prefers-reduced-motion: reduce) { .bar i { width: var(--w); transition: none; } }
+</style>
