@@ -76,7 +76,7 @@ export const site = {
 
   // Newest first. Works for school, university, courses and certificates.
   education: [
-    { period: '2026 - Present', title: 'BSc in Information Technology', place: 'University of Galenbindunuwewa', text: 'Studying software development, databases and networking.' },
+    { period: '2026 - Present', title: 'BSc in Information Technology', place: 'Pending University', text: 'Studying software development, databases and networking.' },
     { period: '2025', title: 'Bot Development Course', place: 'Online', text: 'Hands-on course covering the Telegram and Discord APIs.' },
     { period: '2024', title: 'G.C.E. Advanced Level - Physical Science', place: 'Sri Lanka', text: 'Completed with a focus on science subjects.' },
   ],
